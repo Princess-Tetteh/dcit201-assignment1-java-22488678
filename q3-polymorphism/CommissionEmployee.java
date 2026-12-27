@@ -1,0 +1,34 @@
+/*
+ * Name: Princess Akua Tetteh
+ * Student ID: 22488678
+ * Question: 3 - Polymorphism
+ */
+
+public class CommissionEmployee extends Employee {
+
+    private double salesTotal;
+    private double commissionRate;
+
+    public CommissionEmployee(String name, String staffId,
+                              double baseSalary, double salesTotal,
+                              double commissionRate) {
+
+        super(name, staffId, baseSalary);
+        this.salesTotal = salesTotal;
+        this.commissionRate = commissionRate;
+    }
+
+    @Override
+    public double calculatePay() {
+        return super.calculatePay() + (salesTotal * commissionRate);
+    }
+
+    @Override
+    public String getRole() {
+        return "Commission Employee";
+    }
+
+    public double getSalesTotal() {
+        return salesTotal;
+    }
+}
